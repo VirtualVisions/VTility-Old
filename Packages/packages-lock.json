@@ -188,8 +188,8 @@
       },
       "url": "https://packages.unity.com"
     },
-    "com.virtual-visions.vtility": {
-      "version": "file:com.virtual-visions.vtility",
+    "com.virtualvisions.vtility": {
+      "version": "file:com.virtualvisions.vtility",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}
