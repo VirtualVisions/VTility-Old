@@ -14,10 +14,6 @@ namespace VirtualVisions.VTility
     
     public abstract class FSMState : DataList
     {
-    }
-
-    public static class FSMStates
-    {
         public static FSMState Create()
         {
             DataToken[] values = new DataToken[(int)FSMState_Values.Count];
@@ -28,6 +24,10 @@ namespace VirtualVisions.VTility
 
             return (FSMState)new DataList(values);
         }
+    }
+
+    public static class FSMStateExtensions
+    {
 
         public static FSMState _FSMState(this DataToken token) => (FSMState)token.DataList;
 

@@ -15,10 +15,6 @@ namespace VirtualVisions.VTility
     
     public abstract class FSMachine : DataList
     {
-    }
-
-    public static class StateMachines
-    {
 
         public static FSMachine Create()
         {
@@ -26,16 +22,21 @@ namespace VirtualVisions.VTility
             
             values[(int)FSMachine_Values.States] = new DataDictionary();
 
-            FSMState emptyState = FSMStates.Create();
+            FSMState emptyState = FSMState.Create();
             values[(int)FSMachine_Values.States].DataDictionary[-1] = emptyState;
             values[(int)FSMachine_Values.CurrentState] = emptyState;
             values[(int)FSMachine_Values.CurrentStateValue] = -1;
 
             return (FSMachine)new DataList(values);
         }
-        
-        
-        public static FSMachine _StateMachine(this DataToken token) => (FSMachine)token.DataList;
+
+    }
+
+    public static class FSMachineExtensions
+    {
+
+        public static FSMachine AsStateMachine(this DataToken token) => token.DataList.AsStateMachine();
+        public static FSMachine AsStateMachine(this DataList list) => (FSMachine)list;
 
 
         public static int _CurrentStateValue(this FSMachine machine) =>
@@ -52,7 +53,7 @@ namespace VirtualVisions.VTility
         {
             if (machine._States().ContainsKey(state)) return machine._States()[state]._FSMState();
 
-            FSMState newState = FSMStates.Create();
+            FSMState newState = FSMState.Create();
             machine._States()[state] = newState;
 
             return newState;
